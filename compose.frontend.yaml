@@ -1,0 +1,31 @@
+services:
+  frontend:
+    image: patrimoine-frontend-php:dev
+    build:
+      context: ./frontend
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "127.0.0.1:9000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:9000
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: frontend_db
+      DB_USERNAME: ${POSTGRES_USER:?Utilisateur PostgreSQL manquant}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Mot de passe PostgreSQL manquant}
+      SESSION_DRIVER: database
+      SESSION_COOKIE: patrimoine_frontend_session
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      AUTH_API_URL: http://auth:8000/api
+      PATRIMOINE_API_URL: http://patrimoine-service:8000/api
+      MAINTENANCE_API_URL: http://maintenance-service:8000/api
+      NOTIFICATION_API_URL: http://notification-service:8000/api
+    depends_on:
+      db:
+        condition: service_healthy

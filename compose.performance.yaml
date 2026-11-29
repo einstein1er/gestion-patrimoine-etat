@@ -1,0 +1,30 @@
+services:
+  auth:
+    init: true
+    environment:
+      PHP_CLI_SERVER_WORKERS: "4"
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]
+
+  frontend:
+    init: true
+    environment:
+      PHP_CLI_SERVER_WORKERS: "4"
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]
+
+  patrimoine-service:
+    init: true
+    environment:
+      PHP_CLI_SERVER_WORKERS: "2"
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]
+
+  maintenance-service:
+    init: true
+    environment:
+      PHP_CLI_SERVER_WORKERS: "2"
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]
+
+  notification-service:
+    init: true
+    environment:
+      PHP_CLI_SERVER_WORKERS: "2"
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]

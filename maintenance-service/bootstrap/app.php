@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->api(append: [\App\Http\Middleware\JournaliserAction::class]);
+
         $middleware->alias([
             'verifier.token' => \App\Http\Middleware\VerifierTokenAuth::class,
         ]);

@@ -10,3 +10,18 @@
 
 /.continue/
 compose.override.yaml
+
+
+# Sauvegardes, diagnostics et données
+sauvegarde-*/
+diagnostic-*.txt
+suite-patrimoine.*.txt
+audit-performance-auth.txt
+documents/
+ancien-monolithe/
+*.sql
+
+# Copies de securite locales
+*.avant-*
+*.bak
+*.sauvegarde-*

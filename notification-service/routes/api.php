@@ -1,12 +1,23 @@
 <?php
 
-use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\CentreNotificationsController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/sante', fn () => response()->json([
+    'service' => 'notification',
+    'statut' => 'ok',
+]));
+
 Route::middleware('verifier.token')->group(function () {
-    Route::get('/notifications', [NotificationController::class, 'index']);
-    Route::post('/notifications', [NotificationController::class, 'store']);
-    Route::get('/notifications/{id}', [NotificationController::class, 'show']);
-    Route::put('/notifications/{id}', [NotificationController::class, 'update']);
-    Route::delete('/notifications/{id}', [NotificationController::class, 'destroy']);
+    Route::get('/notifications', [
+        CentreNotificationsController::class, 'notifications',
+    ]);
+
+    Route::patch('/notifications/{id}/lire', [
+        CentreNotificationsController::class, 'lire',
+    ])->whereUuid('id');
+
+    Route::get('/journal', [
+        CentreNotificationsController::class, 'journal',
+    ]);
 });
