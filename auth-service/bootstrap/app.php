@@ -12,9 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->api(append: [\App\Http\Middleware\JournaliserAction::class]);
-
-        //
+    $middleware->api(append: [\App\Http\Middleware\JournaliserAction::class]);
+    $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
