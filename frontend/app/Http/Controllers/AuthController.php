@@ -27,6 +27,7 @@ class AuthController extends Controller
                     'mot_de_passe' => $request->mot_de_passe,
                 ]);
         } catch (\Throwable $e) {
+            \Log::error("AUTH_CALL: ".config("services.auth.url")." - ".$e->getMessage());
             return back()->withErrors([
                 'email' => 'Service d’authentification indisponible.',
             ]);
