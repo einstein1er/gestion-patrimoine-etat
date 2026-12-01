@@ -1,17 +1,23 @@
-FROM php:8.5-cli
+FROM php:8.4-cli
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        libpq-dev libzip-dev unzip git \
-    && docker-php-ext-install -j2 pdo_pgsql zip \
+RUN apt-get update && apt-get install -y \
+    libpq-dev \
+    git \
+    unzip \
+    nodejs \
+    npm \
+    && docker-php-ext-install pdo_pgsql \
     && rm -rf /var/lib/apt/lists/*
-
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /app
 
-RUN php -r 'foreach (["pdo_pgsql", "zip", "dom", "mbstring", "xml", "xmlwriter"] as $extension) { if (!extension_loaded($extension)) { fwrite(STDERR, "Extension manquante : ".$extension.PHP_EOL); exit(1); } }'
+COPY . .
 
-EXPOSE 8000
+RUN curl -sS https://getcomposer.org/installer | php \
+    && mv composer.phar /usr/local/bin/composer
 
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+RUN composer install --no-dev --optimize-autoloader
+
+RUN npm install && npm run build
+
+CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
