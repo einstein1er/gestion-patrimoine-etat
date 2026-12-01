@@ -1,0 +1,16 @@
+services:
+  frontend:
+    environment:
+      PHP_CLI_SERVER_WORKERS: "6"
+  auth:
+    environment:
+      PHP_CLI_SERVER_WORKERS: "8"
+  patrimoine-service:
+    environment:
+      PHP_CLI_SERVER_WORKERS: "4"
+  maintenance-service:
+    environment:
+      PHP_CLI_SERVER_WORKERS: "4"
+  notification-service:
+    environment:
+      PHP_CLI_SERVER_WORKERS: "4"

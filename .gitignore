@@ -9,3 +9,40 @@
 **/node_modules/
 
 /.continue/
+compose.override.yaml
+
+
+# Sauvegardes, diagnostics et données
+sauvegarde-*/
+diagnostic-*.txt
+suite-patrimoine.*.txt
+audit-performance-auth.txt
+documents/
+ancien-monolithe/
+*.sql
+
+# Copies de securite locales
+*.avant-*
+*.bak
+*.sauvegarde-*
+*.log
+
+# nettoyage depot
+vendor/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.bak
+*.orig
+*.swp
+*.avant-*
+.idea/
+.vscode/
+.phpunit.cache/
+.DS_Store
+public/build/
+public/hot
+bootstrap/cache/config.php
